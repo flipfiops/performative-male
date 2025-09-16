@@ -1,0 +1,222 @@
+* { box-sizing:border-box; } /* '*' selects everything: so sizing boxes is easier ("stays the size u wnat it to be overall) */
+
+body { /* affects everything on page */
+  margin:0; /* so page starts from beginning (no gap) */
+  font:16px/1.6 Georgia, sans-serif; 
+  color:#E8E2D6;                 
+  background:#B2B292; 
+}
+
+a { color:#E8E2D6; text-decoration:none; } /* the a makes hyperlinks */
+a:hover { text-decoration:underline; } /* when mouse hovers the links underline */
+
+.container { width:min(1150px,92%); margin:auto; } /* so content doesnt stretch too much and stays centred, max 1100px */
+.card { border:1px solid #B2B292; border-radius:6px; padding:16px; background:#a7a78a; } /* boxes around content */
+.section { padding:80px 0; border-top:1px solid #B2B292; } /* different sections seperated by line*/
+
+
+
+/* top navigation bar */
+.topbar { position:sticky; top:0; background:#575D4B; border-bottom:1px solid #575D4B; z-index:10; }
+/* sticky: stays at top while scrolling  */
+
+.row { display:flex; justify-content:space-between; align-items:center; padding:12px 0; }
+/* flex row: brand on left, links on right */
+.logo { font-weight:700; } 
+.links { display:flex; gap:14px; } /* put links in a row with spacing */
+
+/* title area */
+.header { padding:40px 0; text-align:center; } /* space above/below and centered text */
+.heading { font-size:32px; margin:0 0 8px; }
+
+.hero-image {
+  width: 100%; /* makes the image span the full width of the screen */
+  height: auto;      
+}
+
+.section-title { font-size:15px; margin:0 0 18px; text-transform:uppercase; color:#575D4B; margin-left:10px; }
+.gray { color:#E8E2D6; }
+.small { font-size:14px; }
+
+.grid { display:grid; gap:18px; }
+
+/* two columns that collapse to one on small screens */
+.two-col { grid-template-columns:1fr; } /* phone: one column */
+@media (min-width:760px){ .two-col{ grid-template-columns:1fr 1fr; } }
+/* tablet/desktop: two equal columns */
+
+/* split: wider left column + narrower right column */
+.side-by-side { grid-template-columns:1.1fr 0.9fr; align-items:start; }
+/* left column 60%, right column 40% */
+@media (max-width:900px){ .side-by-side{ grid-template-columns:1fr; } }
+/* on small screens, stack them vertically */
+
+/* 3-column team grid (becomes 1 column on small) */
+.three-col { grid-template-columns:1fr; } /* phone: one per row */
+@media (min-width:680px){ .three-col{ grid-template-columns:repeat(3,1fr); } }
+
+/* contact grid: big left (form) and small right (links) */
+.contact-col { grid-template-columns:2fr 1fr; }
+@media (max-width:700px){ .contact-col{ grid-template-columns:1fr; } } 
+
+/* video styles */
+.video-holder { display:flex; justify-content:center; } /* center the video inside its box*/
+.video-portrait {
+  width:clamp(220px, 30vw, 340px); /* looks vertical */
+  aspect-ratio:9/16;              
+  background:#eee; /* light gray background (before video loads) */
+  border-radius:6px; /* small rounded corners */
+  object-fit:cover; /* crop if needed to keep the shape */
+}
+
+.step { 
+  display:grid; /* each step becomes grid container */
+  grid-template-columns:auto 1fr; /* small column for number, big for text */
+  gap:10px 14px; /* spacing between number and text */
+  align-items:start; 
+  margin-top:10px; 
+}
+
+/* the little number square */
+.badge {
+  width:24px; height:28px;
+  display:grid; place-items:center; /* center the number inside */
+  border-radius:4px;
+  border:1px solid #D1C7B8;/* light border */
+  background:#D1C7B8; /* light fill */
+  font-weight:700; /* bold number */
+  color:#575D4B;       
+}
+.step-title { font-weight:bold; }
+
+/* team images */
+.member .photo {
+  width: 100%; /* make it fill the card’s width */
+  aspect-ratio: 1 / 1;/* square */
+  object-fit: cover; /* crop dont stretch */
+  border-radius: 6px;/*rounded corners */
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* bts images */
+.card .photo {
+  width: 100%; /* make it fill the card’s width */
+  aspect-ratio: 1 / 1;/* square */
+  object-fit: cover; /* crop dont stretch */
+  border-radius: 6px;/*rounded corners */
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* contact */
+.field {
+  width:100%; 
+  padding:10px 12px;
+  border:1px solid #ccc; 
+  border-radius:4px; 
+  font:inherit;     
+  margin-bottom:10px; 
+}
+
+/* the message textarea gets taller and can be resized */
+.message-box {
+  min-height:120px; 
+  resize:vertical; /* user can drag the bottom edge taller */
+}
+
+.button {
+  padding:10px 14px; 
+  border:1px solid #ccc; 
+  border-radius:4px; 
+  background:#E8E2D6; 
+  cursor:pointer;/* show a hand on hover */
+}
+.button:hover { background:#eaeaea; } /* slightly darker on hover */
+
+.contact-head { font-weight:bold; margin-bottom:8px; } /* “Social Media” label */
+
+/* footer bar at the bottom */
+.footer {
+  padding:20px 0; 
+  text-align:center; 
+  border-top:1px solid #575D4B; 
+  color:#555; 
+}
+.hero-video {
+  width: 100%; /* stretch full screen width */
+  height: 400px; /* fixed height*/
+  object-fit: cover; 
+  display: block;
+}
+
+#about, #video, #process, #video, #contact, #team {
+
+  scroll-margin-top: 95px;
+
+}
+
+
+
+/* --- Process carousel card (image on top, text on bottom, arrows) --- */
+#process .proc-card {
+  position: relative;
+  padding: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;  /* top area grows, bottom fits content */
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.proc-media {
+  width: 100%;          /* take full width of card */
+  height: 470px;        /* fixed height for all process images */
+  overflow: hidden;     /* hide parts of image that stick out */
+  border-bottom: 1px solid #a7a78a; /* optional separator */
+}
+#process .proc-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#process .proc-copy {
+  padding: 16px;
+  border-top: 1px solid #a7a78a;
+  background: #a7a78a;
+}
+
+/* arrows */
+#process .proc-nav {
+  position: absolute;
+  top: calc(40% - 18px); /* roughly center on the image area */
+  width: 36px;
+  height: 36px;
+  border: 1px solid #a7a78a;
+  border-radius: 50%;
+  background: #a7a78a;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  line-height: 0;
+  user-select: none;
+}
+#process .proc-nav.prev { left: 10px; }
+#process .proc-nav.next { right: 10px; }
+#process .proc-nav:hover { background: #a7a78a; }
+
+.video-process {
+  background-image: url("book.jpg");
+  background-size: 1400px 900px;   /* fit whole image inside */
+  background-repeat: no-repeat;
+  background-position: center -80px; /* try -40px, -80px, -120px */
+
+}
+
+
+.video-process .container {
+  position: relative;
+  z-index: 1; /* keep content above the overlay */
+}
